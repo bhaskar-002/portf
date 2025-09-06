@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome | Bhaskar</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url('images/bg2.avif');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #ffffffe0;
+      font-family:'Pacifico',sans-serif;
+      font-size: 8vw;
+      font-weight: bold;
+      overflow: hidden;
+    }
+
+    .word {
+      display: flex;
+      margin: 10px 0;
+    }
+
+    .letter {
+      opacity: 0;
+      transform: translateY(100px);
+      display: inline-block;
+      animation: slideUp 0.5s forwards;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(100px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-out {
+      animation: fadeOut 1s forwards;
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="word" id="word1"></div>
+  <div class="word" id="word2"></div>
+  <div class="word" id="word3"></div>
+
+  <script>
+    const words = [
+      "HELLO",
+      "WELCOME",
+      "TO MY PROFILE"
+    ];
+
+var wordsList = ["HELLO", "WELCOME", "TO MY PROFILE"];
+
+for (var wordIndex = 0; wordIndex < wordsList.length; wordIndex = wordIndex + 1) {
+    var container = document.getElementById("word" + (wordIndex + 1));
+    var letters = wordsList[wordIndex].split('');
+
+    for (var letterIndex = 0; letterIndex < letters.length; letterIndex = letterIndex + 1) {
+        var letterSpan = document.createElement('span');
+
+        if (letters[letterIndex] == " ") {
+            letterSpan.innerHTML = "&nbsp;";
+        } else {
+            letterSpan.textContent = letters[letterIndex];
+        }
+
+        letterSpan.classList.add("letter");
+
+        // Delay each letter's animation
+        letterSpan.style.animationDelay = ((letterIndex + wordIndex * 10) * 0.2) + "s";
+
+        container.appendChild(letterSpan);
+    }
+}
+
+setTimeout(function() {
+    var allWords = document.querySelectorAll(".word");
+    for (var i = 0; i < allWords.length; i = i + 1) {
+        allWords[i].classList.add("fade-out");
+    }
+
+    setTimeout(function() {
+        window.location.href = "main.html";
+    }, 1000);
+
+}, 7000);
+
+  </script>
+</body>
+</html>
